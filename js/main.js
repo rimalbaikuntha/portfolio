@@ -41,11 +41,13 @@
       timers.forEach(clearTimeout);
       try { sessionStorage.setItem('br-intro', '1'); } catch (e) {}
       progress(100);
-      root.classList.add('intro-out');
+      root.classList.add('intro-out', 'landing');
+      window.scrollTo(0, 0);
       setTimeout(function () {
         root.classList.remove('intro', 'intro-out');
         var l = document.querySelector('.intro-loader'); if (l) l.remove();
-      }, 650);
+      }, reduce ? 300 : 1000);
+      setTimeout(function () { root.classList.remove('landing'); }, reduce ? 300 : 2400);
       document.removeEventListener('keydown', finish);
     }
     function maybeFinish() { if (loaded && scriptDone) wait(450).then(finish); }
