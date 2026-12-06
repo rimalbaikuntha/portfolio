@@ -118,7 +118,7 @@
       submit.disabled = true;
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      fetch('contact.php', {
+      fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
